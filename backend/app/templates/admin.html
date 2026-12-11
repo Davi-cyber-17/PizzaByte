@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Painel | PizzaByte</title>
+    <link rel="stylesheet" href="/assets/css/style.css" />
+  </head>
+  <body class="admin-page">
+    <header class="header">
+      <a class="brand" href="/">PIZZA<b>BYTE</b></a><a class="btn ghost" href="/">Voltar à loja</a>
+    </header>
+    <main class="admin-wrap">
+      <div class="admin-title">
+        <div>
+          <span class="eyebrow">ADMINISTRAÇÃO</span>
+          <h1>Painel de controle</h1>
+        </div>
+        <button class="btn primary" onclick="openProductForm()">+ Novo produto</button>
+      </div>
+      <div class="admin-stats">
+        <div><span>Pedidos</span><strong id="aOrders">—</strong></div>
+        <div><span>Produtos</span><strong id="aProducts">—</strong></div>
+        <div><span>Faturamento</span><strong id="aRevenue">—</strong></div>
+        <div><span>Status</span><strong>Online</strong></div>
+      </div>
+      <section class="admin-card">
+        <div class="table-head"><h2>Pedidos recentes</h2></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Cliente</th>
+                <th>Total</th>
+                <th>Pagamento</th>
+                <th>Entrega</th>
+                <th>Contato / endereço</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="orderTable"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="admin-card">
+        <div class="table-head"><h2>Produtos</h2></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="productTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <div id="modal" class="modal"><div class="modal-box" id="modalContent"></div></div>
+    <script src="/assets/js/admin.js"></script>
+  </body>
+</html>
