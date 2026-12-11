@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PizzaByte | Seu sabor. Nosso fogo.</title>
+    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <b>Entrega grátis</b> em pedidos acima de R$ 80 • Peça hoje das 18h às 23h30
+    </div>
+    <header class="header">
+      <a class="brand" href="#inicio"
+        ><img class="logo-img" src="assets/img/logo.png" alt="PizzaByte" width="40" height="40"><span>PIZZA<b>BYTE</b></span></a>
+      <nav id="nav">
+        <a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#ofertas">Ofertas</a><a href="#montar">Monte sua Pizza</a><a href="#sobre">Sobre Nós</a><a href="#contato">Contato</a>
+      </nav>
+      <div class="head-actions">
+        <button class="user-btn" onclick="userClick()"><span id="userLabel">Entrar</span></button><button class="cart-btn" onclick="openCart()"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/></svg> Carrinho <i id="cartCount">0</i></button><button class="hamb" onclick="toggleNav()">☰</button>
+      </div>
+    </header>
+    <main>
+      <section id="inicio" class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Forno aceso • Sabor no ponto</span>
+          <h1>SEU SABOR.<br /><em>NOSSO FOGO.</em></h1>
+          <p>Pizzas artesanais, ingredientes selecionados e muito sabor em cada pedaço.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#cardapio">PEDIR AGORA</a><a class="btn ghost" href="#cardapio">VER CARDÁPIO</a>
+          </div>
+          <div class="trust">
+            <span>4,9</span><span>•</span><span>+10 mil pedidos</span><span>•</span><span>Ingredientes selecionados</span>
+          </div>
+        </div>
+        <div class="hero-pizza">
+          <div class="fire-ring"></div>
+          <img
+            src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1000&q=90"
+            alt="Pizza artesanal"
+          />
+          <div class="price-tag">A partir de<br /><strong>R$ 46,90</strong></div>
+        </div>
+      </section>
+      <section class="quick">
+        <div><b>Entrega rápida</b><small>acompanhe seu pedido</small></div>
+        <div><b>Massa artesanal</b><small>preparada todos os dias</small></div>
+        <div><b>Forno de verdade</b><small>calor e sabor no ponto</small></div>
+        <div><b>Compra segura</b><small>seus dados protegidos</small></div>
+      </section>
+      <section id="ofertas" class="section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">OFERTAS DO DIA</span>
+            <h2>Mais sabor, <em>mais vantagem.</em></h2>
+          </div>
+          <a href="#cardapio" class="link">Ver tudo →</a>
+        </div>
+        <div id="offers" class="product-grid"></div>
+      </section>
+      <section id="cardapio" class="section menu-section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">CARDÁPIO</span>
+            <h2>Escolha seu <em>favorito.</em></h2>
+          </div>
+        </div>
+        <div class="filters">
+          <div class="search">
+            <span>⌕</span><input
+              id="searchInput"
+              placeholder="Buscar pizza, bebida, sobremesa..."
+              oninput="loadProducts()"
+            />
+          </div>
+          <div id="cats" class="cats">
+            <button class="active" onclick="setCat('Todos', this)">Todos</button><button onclick="setCat('Pizzas', this)">Pizzas</button><button onclick="setCat('Bebidas', this)">Bebidas</button><button onclick="setCat('Combos', this)">Combos</button><button onclick="setCat('Sobremesas', this)">Sobremesas</button><button onclick="setCat('Ofertas', this)">Ofertas</button>
+          </div>
+        </div>
+        <div id="products" class="product-grid"></div>
+      </section>
+      <section id="montar" class="builder section">
+        <div class="builder-info">
+          <span class="eyebrow">EXCLUSIVO PIZZABYTE</span>
+          <h2>Monte sua <em>Pizza</em></h2>
+          <p>
+            Você escolhe cada detalhe. A gente transforma suas escolhas em uma pizza feita do seu
+            jeito.
+          </p>
+          <div class="progress">
+            <span class="active"></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div id="builderSteps"></div>
+        </div>
+        <div class="builder-preview">
+          <div class="pizza-preview"><img src="assets/img/pizza.png" alt="Fatia de pizza" width="110" height="110"></div>
+          <h3 id="buildName">Sua pizza</h3>
+          <p id="buildDetails">Escolha as opções ao lado</p>
+          <strong id="buildTotal">R$ 39,90</strong><button class="btn primary full" onclick="addCustomPizza()">
+            ADICIONAR AO CARRINHO
+          </button>
+        </div>
+      </section>
+      <section id="sobre" class="about section">
+        <div class="about-photo">
+          <img
+            src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1000&q=85"
+            alt="Pizza no forno"
+          />
+        </div>
+        <div>
+          <span class="eyebrow">SOBRE NÓS</span>
+          <h2>O fogo é a nossa <em>assinatura.</em></h2>
+          <p>
+            Na PizzaByte, cada pizza nasce da combinação de massa artesanal, ingredientes
+            selecionados e um forno trabalhando no ponto certo.
+          </p>
+          <div class="stats">
+            <div><strong>15+</strong><span>sabores</span></div>
+            <div><strong>4,9</strong><span>avaliação</span></div>
+            <div><strong>10k+</strong><span>pedidos</span></div>
+          </div>
+        </div>
+      </section>
+      <section id="contato" class="contact section">
+        <div>
+          <span class="eyebrow">FALE COM A GENTE</span>
+          <h2>Seu próximo pedido começa aqui.</h2>
+          <p>Atendimento todos os dias para pedidos, dúvidas e sugestões.</p>
+        </div>
+        <div class="contact-cards">
+          <div><b>Telefone</b><span>(11) 4000-0000</span></div>
+          <div><b>Loja</b><span>São Paulo • SP</span></div>
+          <div><b>Horário</b><span>18h às 23h30</span></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="brand">
+        <img class="logo-img" src="assets/img/logo.png" alt="PizzaByte" width="40" height="40"><span>PIZZA<b>BYTE</b></span>
+      </div>
+      <p>Seu sabor. Nosso fogo.</p>
+      <div class="social">
+        <span>Siga a gente</span><a
+          href="https://www.instagram.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          title="Instagram"
+          ><svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg></a><a
+          href="https://www.facebook.com/?locale=pt_BR"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
+          title="Facebook"
+          ><svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></a><a
+          href="https://www.youtube.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube"
+          title="YouTube"
+          ><svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"
+            />
+            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" /></svg></a><a
+          href="https://wa.me/551140000000"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          title="WhatsApp"
+          ><svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+            /></svg></a>
+      </div>
+      <small>© 2026 PizzaByte • Projeto Full Stack de portfólio</small>
+    </footer>
+    <div id="toast"></div>
+    <div id="modal" class="modal"><div class="modal-box" id="modalContent"></div></div>
+    <script src="assets/js/core.js"></script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/builder.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
